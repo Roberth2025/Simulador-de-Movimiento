@@ -1,0 +1,697 @@
+/* ============================================================
+   EstiloMruMruv.css — Simulador MRU y MRUV - UTP
+   Paleta UTP: Rojo #E8002A · Blanco · Negro · con toques futuristas
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rojo-utp:     #E8002A;
+  --rojo-oscuro:  #B5001F;
+  --negro:        #0F0F0F;
+  --gris-oscuro:  #1A1A2E;
+  --gris-medio:   #6B7280;
+  --gris-claro:   #F3F4F6;
+  --blanco:       #FFFFFF;
+  --borde:        rgba(232,0,42,0.25);
+  --acento-cielo: #38bdf8;
+  --radio:        14px;
+  --sombra:       0 4px 24px rgba(0,0,0,0.18);
+  --fuente: 'Segoe UI', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fuente);
+  background: var(--gris-oscuro);
+  color: var(--blanco);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Cuadrícula de fondo sutil */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232,0,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,0,42,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================
+   HEADER
+======================== */
+header.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(15,15,15,0.85);
+  border-bottom: 3px solid var(--rojo-utp);
+  border-radius: 0 0 16px 16px;
+  padding: 24px 28px !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 32px rgba(232,0,42,0.15);
+  margin-bottom: 0;
+}
+
+header h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--blanco);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Barra roja vertical antes del título */
+header h1::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 1.1em;
+  background: var(--rojo-utp);
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px var(--rojo-utp);
+}
+
+header p {
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  margin-left: 18px;
+}
+
+header .btn-outline-primary {
+  background: transparent;
+  border: 1.5px solid var(--rojo-utp);
+  color: var(--rojo-utp);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  padding: 8px 18px;
+  transition: all 0.2s;
+}
+
+header .btn-outline-primary:hover {
+  background: var(--rojo-utp);
+  color: var(--blanco);
+  box-shadow: 0 0 16px rgba(232,0,42,0.45);
+}
+
+/* ========================
+   MAIN
+======================== */
+main.container {
+  position: relative;
+  z-index: 1;
+  padding-top: 24px;
+  padding-bottom: 48px;
+  flex: 1;
+}
+
+main h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #D1D5DB;
+  margin-bottom: 14px;
+}
+
+main h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 12px;
+}
+
+/* ========================
+   ESCENARIO
+======================== */
+.escenario {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(232,0,42,0.3);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 8px 40px rgba(0,0,0,0.5),
+    0 0 60px rgba(232,0,42,0.08);
+  height: 230px;
+  background: linear-gradient(180deg,
+    #87CEEB 0%,
+    #B8E4FF 50%,
+    #6BBF47 50%,
+    #4A9933 100%
+  );
+}
+
+/* HUD tiempo */
+.hud-tiempo {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(10,10,10,0.82);
+  color: var(--blanco);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 20px;
+  z-index: 20;
+  border: 1px solid rgba(232,0,42,0.5);
+  box-shadow: 0 0 16px rgba(232,0,42,0.3);
+  letter-spacing: 0.5px;
+}
+
+.hud-tiempo span {
+  color: var(--rojo-utp);
+}
+
+/* Cielo */
+.cielo {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 50%;
+}
+
+
+/* Montañas */
+.montanas {
+  position: absolute;
+  bottom: 50%;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  background:
+    radial-gradient(ellipse 55px 44px at 8%  100%, #3d7a28 49%, transparent 50%),
+    radial-gradient(ellipse 75px 58px at 22% 100%, #2e6320 49%, transparent 50%),
+    radial-gradient(ellipse 55px 42px at 40% 100%, #3d7a28 49%, transparent 50%),
+    radial-gradient(ellipse 85px 62px at 60% 100%, #2e6320 49%, transparent 50%),
+    radial-gradient(ellipse 65px 48px at 78% 100%, #3d7a28 49%, transparent 50%),
+    radial-gradient(ellipse 55px 42px at 95% 100%, #2e6320 49%, transparent 50%);
+}
+
+/* Carretera */
+.carretera {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(180deg, #444 0%, #2a2a2a 100%);
+  overflow: hidden;
+}
+
+/* Línea discontinua animada — da sensación de movimiento */
+.carretera::before {
+  content: '';
+  position: absolute;
+  top: 42%;
+  left: 0;
+  width: 200%;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FFD700 0px, #FFD700 40px,
+    transparent 40px, transparent 80px
+  );
+  animation: lineaMovimiento 0.6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes lineaMovimiento {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-80px); }
+}
+
+/* Bordes de la carretera */
+.carretera::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ========================
+  VEHÍCULOS
+======================== */
+.vehiculo {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform: translateY(50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 10;
+  transition: transform 0.06s linear;
+}
+
+/* El carro apunta a la IZQUIERDA (dirección del movimiento positivo) */
+.carro-icono {
+  font-size: 2.2rem;
+  line-height: 1;
+  display: block;
+  transform: scaleX(-1);   /* ← voltea el emoji para que mire a la izquierda */
+  filter: drop-shadow(0 0 8px rgba(232,0,42,0.7))
+          drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+}
+
+/* Sombra bajo el carro */
+.vehiculo::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 8px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 50%;
+  filter: blur(4px);
+  margin-top: -4px;
+}
+
+/* Etiqueta de velocidad */
+.vehiculo span:not(.carro-icono) {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--blanco);
+  background: rgba(232,0,42,0.85);
+  border-radius: 20px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(232,0,42,0.5);
+}
+
+
+/* ========================
+   REGLA / ESCALA  ← la parte clave
+======================== */
+.escala {
+  background: #0a0a0a;
+  border-top: 2px solid var(--rojo-utp);
+  padding: 10px 20px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.escala::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rojo-utp), transparent);
+  box-shadow: 0 0 12px var(--rojo-utp);
+}
+
+.linea-escala {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
+
+/* Marcas generadas por JS */
+.marca-escala {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.marca-escala::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 10px;
+  background: #4B5563;
+  margin: 0 auto 5px;
+}
+
+.marca-escala.etiqueta-menor {
+  font-size: 0.62rem;
+  color: #6B7280;
+}
+
+.marca-escala.mayor {
+  color: #D1D5DB;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.marca-escala.mayor::before {
+  height: 16px;
+  background: #9CA3AF;
+}
+
+.marca-escala.cero {
+  color: var(--rojo-utp);
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+.marca-escala.cero::before {
+  height: 20px;
+  background: var(--rojo-utp);
+  box-shadow: 0 0 8px var(--rojo-utp);
+}
+
+/* ========================
+   SECCIONES / PANELES
+======================== */
+main.container > section:not(.escenario):not(.pantalla-graficas) {
+  background: rgba(20,20,32,0.85);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+/* ========================
+   BOTONES
+======================== */
+.btn {
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  padding: 9px 20px;
+  border: none;
+  transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.btn-success   { background: #16a34a; color: var(--blanco); box-shadow: 0 0 18px rgba(22,163,74,0.35); }
+.btn-secondary { background: #374151; color: var(--blanco); }
+.btn-danger    { background: var(--rojo-utp); color: var(--blanco); box-shadow: 0 0 18px rgba(232,0,42,0.35); }
+.btn-warning   { background: #D97706; color: var(--blanco); box-shadow: 0 0 18px rgba(217,119,6,0.35); }
+
+.btn-primary {
+  background: var(--rojo-utp);
+  color: var(--blanco);
+  border: 2px solid var(--rojo-utp);
+  box-shadow: 0 0 18px rgba(232,0,42,0.3);
+}
+
+.btn-outline-primary {
+  background: transparent;
+  color: #E8002A;
+  border: 2px solid rgba(232,0,42,0.6);
+}
+
+.btn-outline-primary:hover,
+.modo-activo {
+  background: var(--rojo-utp) !important;
+  color: var(--blanco) !important;
+  border-color: var(--rojo-utp) !important;
+  box-shadow: 0 0 20px rgba(232,0,42,0.4) !important;
+}
+
+/* ========================
+   CARDS
+======================== */
+.card {
+  background: rgba(20,20,32,0.9);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  color: var(--blanco);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.card h2, .card h3 { color: var(--blanco); }
+
+section.card {
+  border-top: 2px solid var(--rojo-utp);
+}
+
+/* ========================
+   CONTROLES
+======================== */
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #D1D5DB;
+  margin-bottom: 6px;
+}
+
+.form-range {
+  accent-color: var(--rojo-utp);
+  cursor: pointer;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rojo-utp), #FF6B6B);
+}
+
+.form-range::-webkit-slider-thumb {
+  width: 20px; height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 3px solid var(--rojo-utp);
+  box-shadow: 0 0 10px rgba(232,0,42,0.6);
+}
+
+.control-numerico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #9CA3AF;
+  flex-wrap: wrap;
+}
+
+.input-valor {
+  width: 88px;
+  background: rgba(5,5,15,0.8);
+  border: 1.5px solid rgba(232,0,42,0.35);
+  border-radius: 8px;
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-valor:focus {
+  border-color: var(--rojo-utp);
+  box-shadow: 0 0 12px rgba(232,0,42,0.3);
+}
+
+.unidad {
+  font-size: 0.75rem;
+  color: #6B7280;
+  font-weight: 700;
+}
+
+/* ========================
+   MODAL GRÁFICAS
+======================== */
+.pantalla-graficas {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,5,15,0.8);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pantalla-graficas.activa { display: flex; }
+
+.contenido-graficas {
+  background: rgba(15,15,25,0.97);
+  border: 1px solid rgba(232,0,42,0.3);
+  border-top: 3px solid var(--rojo-utp);
+  border-radius: 18px;
+  padding: 28px;
+  width: 100%;
+  max-width: 880px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 0 60px rgba(232,0,42,0.2), 0 24px 80px rgba(0,0,0,0.7);
+}
+
+.encabezado-graficas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.encabezado-graficas h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--blanco);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.encabezado-graficas button {
+  background: var(--rojo-utp);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 0 16px rgba(232,0,42,0.4);
+}
+
+.encabezado-graficas button:hover { background: var(--rojo-oscuro); }
+
+.area-graficas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.grafica-placeholder {
+  background: rgba(5,5,15,0.7);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.grafica-placeholder h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.grafica-simulada {
+  height: 260px;
+}
+
+.grafica-simulada canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ========================
+  FÓRMULAS
+======================== */
+.formula-card {
+  background: rgba(15,15,25,0.9);
+  border: 1px solid rgba(232,0,42,0.2);
+  border-left: 3px solid var(--rojo-utp);
+  border-radius: 12px;
+  padding: 20px;
+  height: 100%;
+}
+
+.formula-card h3 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--rojo-utp);
+  margin-bottom: 16px;
+}
+
+.formula-card p {
+  font-size: 0.78rem;
+  color: #9CA3AF;
+  margin: 12px 0 5px;
+}
+
+.formula-principal {
+  background: #0a0a0a;
+  color: #FFD700;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 900;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,215,0,0.3);
+  box-shadow: 0 0 20px rgba(255,215,0,0.1);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.formula-secundaria {
+  background: rgba(5,5,15,0.7);
+  color: #D1D5DB;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+/* ========================
+   FOOTER
+======================== */
+footer.container {
+  position: relative;
+  z-index: 1;
+  background: #0a0a0a;
+  color: #6B7280;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 18px 24px !important;
+  max-width: 100%;
+  border-top: 2px solid var(--rojo-utp);
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (min-width: 768px) {
+  .area-graficas {
+    grid-template-columns: 1fr 1fr;
+  }
+  .area-graficas article:last-child {
+    grid-column: 1 / -1;
+  }
+  .escenario { height: 260px; }
+}
+
+@media (max-width: 576px) {
+  .escenario { height: 200px; }
+  .carro-icono { font-size: 1.7rem; }
+  .contenido-graficas { padding: 16px; }
+  .btn { width: 100%; }
+  .d-flex.flex-wrap.gap-2 { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nube-1, .nube-2 { animation: none; }
+  .carretera::before { animation: none; }
+  .btn { transition: none; }
+}
